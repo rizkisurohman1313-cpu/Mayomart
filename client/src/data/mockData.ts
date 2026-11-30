@@ -21,8 +21,7 @@ export const productsData: Product[] = [
     price: 3100,
     originalPrice: 3100,
     weightOrSize: '85g',
-    // Indomie instant noodle packet on white background
-    imageUrl: UNS('photo-1585032226651-759b368d7246'),
+    imageUrl: '/products/p1.jpg',
     stock: 150,
     description: 'Mie instan goreng favorit keluarga Indonesia.',
     tier: 'essential'
@@ -34,8 +33,7 @@ export const productsData: Product[] = [
     price: 69500,
     originalPrice: 69500,
     weightOrSize: '5kg',
-    // Rice grains / rice bag retail packaging
-    imageUrl: UNS('photo-1586201375761-83865001e31c'),
+    imageUrl: '/products/p2.jpg',
     stock: 25,
     description: 'Beras kualitas premium, pulen dan putih.',
     tier: 'essential'
@@ -47,8 +45,7 @@ export const productsData: Product[] = [
     price: 36000,
     originalPrice: 36000,
     weightOrSize: '2 Pouch',
-    // Cooking oil bottle / pouch
-    imageUrl: UNS('photo-1474979266404-7eaacbcd87c5'),
+    imageUrl: '/products/p3.jpg',
     stock: 50,
     description: 'Minyak goreng kelapa sawit bermutu.',
     tier: 'essential'
@@ -73,8 +70,7 @@ export const productsData: Product[] = [
     price: 13500,
     originalPrice: 13500,
     weightOrSize: '1kg',
-    // Flour bag / white flour
-    imageUrl: UNS('photo-1574323347407-f5e1ad6d020b'),
+    imageUrl: '/products/p10.jpg',
     stock: 60,
     description: 'Tepung terigu serbaguna untuk masakan dan kue.',
     tier: 'essential'
@@ -99,8 +95,8 @@ export const productsData: Product[] = [
     price: 32000,
     originalPrice: 32000,
     weightOrSize: '1 Kg (isi ±16 butir)',
-    // Brown eggs in a carton / tray
-    imageUrl: UNS('photo-1569288052389-dac1877f42f8'),
+    // Carton of farm-fresh eggs
+    imageUrl: UNS('photo-1660224286794-fc173fa9295c'),
     stock: 40,
     description: 'Telur ayam kampung segar, bergizi dan lezat.',
     tier: 'essential'
@@ -112,8 +108,7 @@ export const productsData: Product[] = [
     price: 11500,
     originalPrice: 11500,
     weightOrSize: '275ml',
-    // Soy sauce / kecap bottle with dark liquid
-    imageUrl: UNS('photo-1617451399888-ab6be6fa6b51'),
+    imageUrl: '/products/p13.jpg',
     stock: 90,
     description: 'Kecap manis kental dan gurih untuk semua masakan.',
     tier: 'essential'
@@ -138,8 +133,7 @@ export const productsData: Product[] = [
     price: 6500,
     originalPrice: 6500,
     weightOrSize: '250ml',
-    // UHT milk carton box
-    imageUrl: UNS('photo-1550583724-b2692b85b150'),
+    imageUrl: '/products/p15.jpg',
     stock: 100,
     description: 'Susu UHT full cream kaya nutrisi untuk keluarga.',
     tier: 'essential'
@@ -165,8 +159,7 @@ export const productsData: Product[] = [
     price: 12000,
     originalPrice: 12000,
     weightOrSize: '250g',
-    // Fresh red chili peppers
-    imageUrl: UNS('photo-1588681664899-f142ff2dc9b1'),
+    imageUrl: '/products/p44.jpg',
     stock: 25,
     description: 'Cabe merah keriting pedas dan segar kualitas super.',
     tier: 'essential'
@@ -178,8 +171,8 @@ export const productsData: Product[] = [
     price: 9500,
     originalPrice: 9500,
     weightOrSize: '200g',
-    // Margarine tub / butter block on white surface
-    imageUrl: UNS('photo-1589139598284-9dbb58572b8d'),
+    // Butter / margarine block
+    imageUrl: UNS('photo-1603596310923-dbb12732f9c7'),
     stock: 80,
     description: 'Margarin bergizi tinggi, cocok untuk roti dan masakan.',
     tier: 'essential'
@@ -194,7 +187,7 @@ export const productsData: Product[] = [
     originalPrice: 11500,
     weightOrSize: '68g',
     // Potato chips bag retail packaging
-    imageUrl: UNS('photo-1621939514649-280687283cbb'),
+    imageUrl: UNS('photo-1641693148759-843d17ceac24'),
     stock: 0,
     description: 'Keripik kentang dengan rasa sapi panggang yang lezat.',
     tier: 'premium'
@@ -245,8 +238,7 @@ export const productsData: Product[] = [
     price: 13000,
     originalPrice: 13000,
     weightOrSize: '62g',
-    // Chocolate bar with nuts / retail wrapper
-    imageUrl: UNS('photo-1549007994-cb92caebd54b'),
+    imageUrl: '/products/p18.jpg',
     stock: 50,
     description: 'Cokelat susu premium dengan kacang mede pilihan.',
     tier: 'premium'
@@ -285,7 +277,7 @@ export const productsData: Product[] = [
     originalPrice: 11000,
     weightOrSize: '66g',
     // Cheese puff snack / flavored chips in bag
-    imageUrl: UNS('photo-1599599557082-f5c71d600d8b'),
+    imageUrl: UNS('photo-1708746333890-8e775f97f0a6'),
     stock: 30,
     description: 'Keripik kentang rasa keju ala Eropa, aroma menggugah.',
     tier: 'premium'
@@ -405,7 +397,7 @@ export const productsData: Product[] = [
     originalPrice: 14500,
     weightOrSize: '385g',
     // Condensed milk can / sweetened condensed milk
-    imageUrl: UNS('photo-1628043685652-32a2f4cc5e48'),
+    imageUrl: UNS('photo-1612676855298-c7116c892b1a'),
     stock: 65,
     description: 'Susu kental manis creamy untuk minuman dan masakan.',
     tier: 'essential'
@@ -444,7 +436,7 @@ export const productsData: Product[] = [
     originalPrice: 10000,
     weightOrSize: '5 Botol (325ml)',
     // Yakult small plastic bottles probiotic drink
-    imageUrl: UNS('photo-1615486171448-4cb294966675'),
+    imageUrl: UNS('photo-1758960605961-353a4e0958fa'),
     stock: 120,
     description: 'Minuman probiotik untuk pencernaan sehat.',
     tier: 'essential'
@@ -458,8 +450,8 @@ export const productsData: Product[] = [
     price: 21000,
     originalPrice: 21000,
     weightOrSize: '700g',
-    // Laundry detergent pouch / powder box
-    imageUrl: UNS('photo-1610557892470-5b583f736024'),
+    // Laundry detergent bottle
+    imageUrl: UNS('photo-1649005011845-ef225c89da86'),
     stock: 45,
     description: 'Deterjen bubuk pembersih noda membandel.',
     tier: 'essential'
@@ -484,8 +476,8 @@ export const productsData: Product[] = [
     price: 28000,
     originalPrice: 28000,
     weightOrSize: '600ml',
-    // Insect spray aerosol can
-    imageUrl: UNS('photo-1591873117454-e4c19451af1f'),
+    // Spray bottle / insect spray
+    imageUrl: UNS('photo-1550963295-019d8a8a61c5'),
     stock: 30,
     description: 'Pembasmi serangga ampuh untuk nyamuk dan kecoa.',
     tier: 'essential'
@@ -524,7 +516,7 @@ export const productsData: Product[] = [
     originalPrice: 5000,
     weightOrSize: '1 pack (isi 50 lembar)',
     // Plastic bags / grocery bags bundle
-    imageUrl: UNS('photo-1604147706283-d7119b1b822c'),
+    imageUrl: UNS('photo-1597348989645-46b190ce4918'),
     stock: 200,
     description: 'Kantong plastik serbaguna untuk belanja sehari-hari.',
     tier: 'essential'
@@ -562,8 +554,8 @@ export const productsData: Product[] = [
     price: 24000,
     originalPrice: 24000,
     weightOrSize: '1 Set',
-    // Electric mosquito repellent plug-in device (different from p30 spray)
-    imageUrl: UNS('photo-1558618666-fcd25c85cd64'),
+    // Household cleaning / repellent bottle
+    imageUrl: UNS('photo-1583947215259-38e31be8751f'),
     stock: 35,
     description: 'Solusi bebas nyamuk dengan aroma floral yang nyaman.',
     tier: 'premium'
@@ -592,7 +584,7 @@ export const productsData: Product[] = [
     originalPrice: 12500,
     weightOrSize: '190g',
     // Toothpaste tube retail packaging
-    imageUrl: UNS('photo-1629828456186-06105436d46d'),
+    imageUrl: UNS('photo-1712168044214-f5a272c23a5b'),
     stock: 80,
     description: 'Pasta gigi dengan perlindungan gigi berlubang.',
     tier: 'essential'
@@ -631,7 +623,7 @@ export const productsData: Product[] = [
     originalPrice: 24500,
     weightOrSize: '150ml',
     // Deodorant spray can / antiperspirant
-    imageUrl: UNS('photo-1611130638515-5e6080dc27e3'),
+    imageUrl: UNS('photo-1637834961664-a11eccff9fe2'),
     stock: 40,
     description: 'Deodorant spray tahan 48 jam melawan keringat.',
     tier: 'premium'
@@ -670,7 +662,7 @@ export const productsData: Product[] = [
     originalPrice: 15500,
     weightOrSize: '16 pads',
     // Sanitary pad packaging
-    imageUrl: UNS('photo-1584302636049-5f210d7a040b'),
+    imageUrl: UNS('photo-1764312270936-adb508140a6d'),
     stock: 85,
     description: 'Pembalut dengan lapisan ekstra kering dan nyaman.',
     tier: 'essential'
@@ -709,7 +701,7 @@ export const productsData: Product[] = [
     originalPrice: 14000,
     weightOrSize: 'Isi 3 Pcs',
     // Toothbrush / multi-pack toothbrush
-    imageUrl: UNS('photo-1606168094336-49f3e944747a'),
+    imageUrl: UNS('photo-1520013573795-38516d2661e4'),
     stock: 80,
     description: 'Bulu sikat lembut ampuh membersihkan plak dan sela gigi.',
     tier: 'essential'
