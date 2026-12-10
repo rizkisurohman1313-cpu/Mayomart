@@ -1,58 +1,63 @@
--- Jalankan di Supabase SQL Editor (paste semua, lalu klik Run)
--- Update image_url semua produk Mayo Mart - 53 produk
+-- Jalankan di Supabase SQL Editor (aman, tidak menghapus data orders/schema)
+-- Mengupdate seluruh image_url pada public.products ke aset lokal /images/
 
-UPDATE public.products SET image_url = '/products/p1.jpg' WHERE id = 'p1';
-UPDATE public.products SET image_url = '/products/p2.jpg' WHERE id = 'p2';
-UPDATE public.products SET image_url = '/products/p3.jpg' WHERE id = 'p3';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p9';
-UPDATE public.products SET image_url = '/products/p10.jpg' WHERE id = 'p10';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p11';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1660224286794-fc173fa9295c?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p12';
-UPDATE public.products SET image_url = '/products/p13.jpg' WHERE id = 'p13';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p14';
-UPDATE public.products SET image_url = '/products/p15.jpg' WHERE id = 'p15';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p43';
-UPDATE public.products SET image_url = '/products/p44.jpg' WHERE id = 'p44';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1603596310923-dbb12732f9c7?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p45';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1641693148759-843d17ceac24?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p4';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p8';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p16';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p17';
-UPDATE public.products SET image_url = '/products/p18.jpg' WHERE id = 'p18';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p19';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p20';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1708746333890-8e775f97f0a6?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p21';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1613919113640-25732ec5e61f?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p46';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p47';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p5';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p22';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p23';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p24';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p25';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p26';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1612676855298-c7116c892b1a?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p27';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p28';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p48';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1758960605961-353a4e0958fa?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p49';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1649005011845-ef225c89da86?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p6';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p29';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1550963295-019d8a8a61c5?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p30';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p31';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p32';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1597348989645-46b190ce4918?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p33';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p34';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p35';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p50';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1512418490979-92798cec1380?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p51';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1712168044214-f5a272c23a5b?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p7';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p36';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p37';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1637834961664-a11eccff9fe2?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p38';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p39';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p40';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1764312270936-adb508140a6d?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p41';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p42';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p52';
-UPDATE public.products SET image_url = 'https://images.unsplash.com/photo-1520013573795-38516d2661e4?auto=format&fit=crop&q=80&w=400&h=400' WHERE id = 'p53';
+UPDATE public.products AS p
+SET image_url = v.image_url
+FROM (VALUES
+  ('p1', '/images/indomie-goreng-spesial.jpg'),
+  ('p2', '/images/beras-setra-ramos-5kg.jpg'),
+  ('p3', '/images/minyak-goreng-bimoli-2l.jpg'),
+  ('p9', '/images/gula-pasir-gulaku-1kg.jpg'),
+  ('p10', '/images/tepung-terigu-segitiga-biru.jpg'),
+  ('p11', '/images/mie-sedaap-goreng.jpg'),
+  ('p12', '/images/telur-ayam-kampung.jpg'),
+  ('p13', '/images/kecap-manis-abc-sedang.jpg'),
+  ('p14', '/images/garam-dapur-refina.jpg'),
+  ('p15', '/images/susu-ultra-milk-full-cream.jpg'),
+  ('p43', '/images/bawang-merah-brebes.jpg'),
+  ('p44', '/images/cabe-merah-keriting.jpg'),
+  ('p45', '/images/blue-band-margarin-serbaguna.jpg'),
+  ('p4', '/images/chitato-sapi-panggang.jpg'),
+  ('p8', '/images/sari-roti-tawar-spesial.jpg'),
+  ('p16', '/images/taro-net-snack-sapi.jpg'),
+  ('p17', '/images/biskuit-oreo-vanilla.jpg'),
+  ('p18', '/images/cokelat-silverqueen-cashew.jpg'),
+  ('p19', '/images/kacang-dua-kelinci-original.jpg'),
+  ('p20', '/images/wafer-tango-original.jpg'),
+  ('p21', '/images/piattos-keju.jpg'),
+  ('p46', '/images/lays-rasa-rumput-laut.jpg'),
+  ('p47', '/images/biskuit-roma-kelapa.jpg'),
+  ('p5', '/images/teh-pucuk-harum-350ml.jpg'),
+  ('p22', '/images/aqua-air-mineral-600ml.jpg'),
+  ('p23', '/images/pocari-sweat-isotonic.jpg'),
+  ('p24', '/images/good-day-cappuccino.jpg'),
+  ('p25', '/images/floridina-orange.jpg'),
+  ('p26', '/images/coca-cola-can.jpg'),
+  ('p27', '/images/susu-kental-manis-frisian-flag.jpg'),
+  ('p28', '/images/es-teh-indonesia.jpg'),
+  ('p48', '/images/susu-beruang-bear-brand.jpg'),
+  ('p49', '/images/yakult-minuman-probiotik.jpg'),
+  ('p6', '/images/rinso-anti-noda-700g.jpg'),
+  ('p29', '/images/sabun-cuci-piring-sunlight-lemon.jpg'),
+  ('p30', '/images/baygon-aerosol-roach-mosquito.jpg'),
+  ('p31', '/images/tisu-paseo-soft-pack.jpg'),
+  ('p32', '/images/pembersih-lantai-wipol-pinus.jpg'),
+  ('p33', '/images/kantong-plastik-kresek-putih.jpg'),
+  ('p34', '/images/soklin-pewangi-pakaian-soft-pink.jpg'),
+  ('p35', '/images/mama-lemon-cuci-buah-sayur.jpg'),
+  ('p50', '/images/hit-anti-nyamuk-elektrik-set.jpg'),
+  ('p51', '/images/molto-pewangi-pakaian.jpg'),
+  ('p7', '/images/pepsodent-pencegah-gigi-berlubang.jpg'),
+  ('p36', '/images/sabun-lifebuoy-total-10.jpg'),
+  ('p37', '/images/shampoo-clear-men-ice-cool.jpg'),
+  ('p38', '/images/deodorant-rexona-men.jpg'),
+  ('p39', '/images/vaseline-lotion-healthy-bright.jpg'),
+  ('p40', '/images/sunblock-nivea-sun-protect.jpg'),
+  ('p41', '/images/pembalut-charm-extra-dry.jpg'),
+  ('p42', '/images/masker-wajah-garnier-pure-charcoal.jpg'),
+  ('p52', '/images/sabun-mandi-cair-biore.jpg'),
+  ('p53', '/images/sikat-gigi-pepsodent-soft.jpg')
+) AS v(id, image_url)
+WHERE p.id = v.id;
 
-SELECT id, name, image_url FROM public.products ORDER BY id;
+SELECT id, name, image_url FROM public.products ORDER BY sort_order;

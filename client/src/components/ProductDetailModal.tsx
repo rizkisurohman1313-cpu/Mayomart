@@ -130,7 +130,7 @@ const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product, isOpen
               className={`w-full py-3.5 px-6 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-200 ${
                 isOutOfStock 
                   ? 'bg-gray-200 text-gray-500 cursor-not-allowed' 
-                  : 'bg-primary text-white hover:bg-red-700 hover:shadow-lg active:scale-[0.98]'
+                  : 'bg-primary text-white hover:bg-emerald-700 hover:shadow-lg active:scale-[0.98]'
               }`}
             >
               <ShoppingCart size={20} />

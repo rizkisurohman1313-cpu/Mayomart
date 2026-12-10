@@ -11,6 +11,10 @@ export interface Product {
   originalPrice?: number;
   aiAdjustedPrice?: number;
   isSubsidized?: boolean;
+  sku?: string;
+  brand?: string;
+  discountPrice?: number;
+  isPromo?: boolean;
 }
 
 export interface Category {
@@ -23,22 +27,34 @@ export interface CartItem extends Product {
   quantity: number;
 }
 
+export interface ChatBundleSummary {
+  title: string;
+  budget?: number;
+  totalPrice: number;
+  totalSavings: number;
+  remainingBudget?: number;
+}
+
+export type ChatActionType = 'open-cart' | 'open-auth' | 'open-history';
+
 export interface ChatMessage {
   id: string;
   sender: 'bot' | 'user';
   text: string;
   timestamp: Date;
+  recommendedProducts?: Product[];
+  bundleSummary?: ChatBundleSummary;
+  suggestedPrompts?: string[];
+  actionType?: ChatActionType;
 }
 
-export interface Order {
-  id?: string;
-  customerName: string;
-  customerPhone: string;
-  customerAddress: string;
-  totalAmount: number;
-  status?: 'pending' | 'paid' | 'shipped' | 'completed' | 'cancelled';
-  createdAt?: string;
+export interface AuthUser {
+  id: string;
+  email: string;
+  fullName: string;
 }
+
+export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'completed' | 'cancelled';
 
 export interface OrderItem {
   id?: string;
@@ -47,4 +63,24 @@ export interface OrderItem {
   productName: string;
   quantity: number;
   priceAtTime: number;
+  originalPriceAtTime?: number;
+  weightOrSize?: string;
+  imageUrl?: string;
+}
+
+export interface Order {
+  id?: string;
+  userId?: string;
+  userEmail?: string;
+  customerName: string;
+  customerPhone: string;
+  customerAddress: string;
+  totalAmount: number;
+  totalSavings?: number;
+  shippingCost?: number;
+  paymentMethod?: string;
+  shippingMethod?: string;
+  status?: OrderStatus;
+  createdAt?: string;
+  items?: OrderItem[];
 }

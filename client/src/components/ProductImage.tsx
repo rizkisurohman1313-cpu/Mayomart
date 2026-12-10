@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import type { Product } from '../types';
+import { PLACEHOLDER_PRODUCT_IMAGE } from '../data/productImages';
 
 /**
- * Gambar fallback standar e-commerce ritel (ikon kemasan/keranjang minimalis
- * di atas latar netral bersih, tanpa kotak teks warna-warni).
+ * Fallback SVG sekunder apabila file /images/placeholder-product.jpg
+ * juga gagal dimuat (mencegah infinite onError loop).
  */
 const RETAIL_FALLBACK_SVG = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
@@ -22,22 +23,35 @@ interface ProductImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElemen
 
 /**
  * Komponen gambar produk dengan fallback otomatis melalui onError
- * ke gambar placeholder standar ritel yang rapi.
+ * ke /images/placeholder-product.jpg agar gambar rusak tidak pernah tampil.
  */
 const ProductImage: React.FC<ProductImageProps> = ({ product, ...imgProps }) => {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const useFallback = !product.imageUrl || failedUrl === product.imageUrl;
+  const [fallbackLevel, setFallbackLevel] = useState<0 | 1 | 2>(0);
+  const [prevUrl, setPrevUrl] = useState<string>(product.imageUrl);
+
+  if (prevUrl !== product.imageUrl) {
+    setPrevUrl(product.imageUrl);
+    setFallbackLevel(0);
+  }
+
+  let resolvedSrc = product.imageUrl || PLACEHOLDER_PRODUCT_IMAGE;
+  if (fallbackLevel === 1) {
+    resolvedSrc = PLACEHOLDER_PRODUCT_IMAGE;
+  } else if (fallbackLevel >= 2) {
+    resolvedSrc = RETAIL_FALLBACK_SVG;
+  }
 
   return (
     <img
       {...imgProps}
-      src={useFallback ? RETAIL_FALLBACK_SVG : product.imageUrl}
+      src={resolvedSrc}
       alt={product.name}
       loading="lazy"
       onError={() => {
-        if (product.imageUrl && failedUrl !== product.imageUrl) {
-          setFailedUrl(product.imageUrl);
-        }
+        setFallbackLevel((lvl) => {
+          if (lvl === 0 && resolvedSrc !== PLACEHOLDER_PRODUCT_IMAGE) return 1;
+          return 2;
+        });
       }}
     />
   );

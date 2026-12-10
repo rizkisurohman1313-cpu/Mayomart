@@ -38,8 +38,8 @@ const ProductDetailView: React.FC = () => {
             className="w-full max-w-[400px] aspect-square object-contain hover:scale-105 transition-transform duration-500"
           />
           {selectedProduct.isSubsidized && (
-            <div className="absolute top-6 left-6 bg-red-500 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-              <span>🔥</span> Harga Spesial
+            <div className="absolute top-6 left-6 bg-rose-600 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+              <span>✨</span> Harga Spesial
             </div>
           )}
         </div>
@@ -105,7 +105,7 @@ const ProductDetailView: React.FC = () => {
                   ? 'bg-gray-200 text-gray-500 cursor-not-allowed' 
                   : justAdded
                   ? 'bg-green-500 text-white shadow-lg shadow-green-500/30'
-                  : 'bg-primary text-white hover:bg-red-700 hover:shadow-xl shadow-primary/30 active:scale-[0.98]'
+                  : 'bg-primary text-white hover:bg-emerald-700 hover:shadow-xl shadow-primary/30 active:scale-[0.98]'
               }`}
             >
               {justAdded ? (

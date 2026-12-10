@@ -1,10 +1,22 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Minus, Plus, ShoppingBag, Trash2, ArrowRight, Tag } from 'lucide-react';
+import { X, Minus, Plus, ShoppingBag, Trash2, ArrowRight, Tag, Lock } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../hooks/useAuth';
 import ProductImage from './ProductImage';
 
 const CartSidebar: React.FC = () => {
-  const { isCartOpen, toggleCart, closeCart, cartItems, updateQuantity, removeFromCart, cartTotal, setIsCheckoutOpen } = useCart();
+  const {
+    isCartOpen,
+    toggleCart,
+    closeCart,
+    cartItems,
+    updateQuantity,
+    removeFromCart,
+    cartTotal,
+    cartSavings,
+    setIsCheckoutOpen,
+  } = useCart();
+  const { user, openAuthModal } = useAuth();
   const sidebarRef = useRef<HTMLDivElement>(null);
 
   // Close on Escape key
@@ -19,12 +31,23 @@ const CartSidebar: React.FC = () => {
   // Prevent body scroll when open
   useEffect(() => {
     document.body.style.overflow = isCartOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isCartOpen]);
 
   const shippingThreshold = 100000;
   const remainingForFreeShipping = Math.max(0, shippingThreshold - cartTotal);
   const progressPct = Math.min(100, (cartTotal / shippingThreshold) * 100);
+
+  const handleCheckoutClick = () => {
+    closeCart();
+    if (!user) {
+      openAuthModal('signin', { pendingCheckout: true });
+      return;
+    }
+    setIsCheckoutOpen(true);
+  };
 
   return (
     <>
@@ -55,6 +78,7 @@ const CartSidebar: React.FC = () => {
             )}
           </h2>
           <button
+            type="button"
             onClick={toggleCart}
             className="text-gray-400 hover:text-gray-700 p-1.5 hover:bg-gray-100 rounded-full transition-colors"
           >
@@ -64,19 +88,20 @@ const CartSidebar: React.FC = () => {
 
         {/* Free Shipping Progress */}
         {cartItems.length > 0 && (
-          <div className="px-6 py-3 bg-orange-50 border-b border-orange-100">
+          <div className="px-6 py-3 bg-emerald-50/80 border-b border-emerald-100">
             {remainingForFreeShipping > 0 ? (
-              <p className="text-xs text-orange-700 mb-1.5">
-                🚚 Tambah <strong>Rp {remainingForFreeShipping.toLocaleString('id-ID')}</strong> lagi untuk Gratis Ongkir!
+              <p className="text-xs text-emerald-800 mb-1.5">
+                🚚 Tambah <strong>Rp {remainingForFreeShipping.toLocaleString('id-ID')}</strong> lagi
+                untuk Gratis Ongkir!
               </p>
             ) : (
-              <p className="text-xs text-green-700 font-semibold mb-1.5">
+              <p className="text-xs text-emerald-700 font-semibold mb-1.5">
                 🎉 Selamat! Kakak mendapat Gratis Ongkir!
               </p>
             )}
-            <div className="w-full bg-orange-200 rounded-full h-1.5">
+            <div className="w-full bg-emerald-200/70 rounded-full h-1.5">
               <div
-                className="bg-primary h-1.5 rounded-full transition-all duration-500"
+                className="bg-emerald-600 h-1.5 rounded-full transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -93,8 +118,9 @@ const CartSidebar: React.FC = () => {
               <p className="font-semibold text-gray-500 text-lg mb-1">Keranjang Kosong</p>
               <p className="text-sm text-center">Yuk tambahkan produk favorit Kakak ke keranjang!</p>
               <button
+                type="button"
                 onClick={toggleCart}
-                className="mt-6 bg-primary text-white font-semibold py-2.5 px-6 rounded-full hover:bg-red-700 transition-colors"
+                className="mt-6 bg-primary text-white font-semibold py-2.5 px-6 rounded-full hover:bg-emerald-700 transition-colors"
               >
                 Mulai Belanja
               </button>
@@ -102,7 +128,10 @@ const CartSidebar: React.FC = () => {
           ) : (
             <div className="divide-y divide-gray-100">
               {cartItems.map((item) => (
-                <div key={item.id} className="flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors">
+                <div
+                  key={item.id}
+                  className="flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors"
+                >
                   <ProductImage
                     product={item}
                     className="w-16 h-16 object-contain p-1 rounded-lg bg-white border border-gray-100 flex-shrink-0"
@@ -112,13 +141,21 @@ const CartSidebar: React.FC = () => {
                       {item.name}
                     </h4>
                     <p className="text-xs text-gray-400 mt-0.5">{item.weightOrSize}</p>
-                    <p className="text-primary font-bold text-sm mt-1">
-                      Rp {item.price.toLocaleString('id-ID')}
-                    </p>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <p className="text-primary font-bold text-sm">
+                        Rp {item.price.toLocaleString('id-ID')}
+                      </p>
+                      {item.originalPrice && item.originalPrice > item.price && (
+                        <span className="text-[11px] text-gray-400 line-through">
+                          Rp {item.originalPrice.toLocaleString('id-ID')}
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center gap-3 mt-2">
                       {/* Quantity control */}
                       <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="w-7 h-7 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors"
                         >
@@ -128,6 +165,7 @@ const CartSidebar: React.FC = () => {
                           {item.quantity}
                         </span>
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="w-7 h-7 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors"
                         >
@@ -136,6 +174,7 @@ const CartSidebar: React.FC = () => {
                       </div>
                       {/* Remove */}
                       <button
+                        type="button"
                         onClick={() => removeFromCart(item.id)}
                         className="text-gray-300 hover:text-red-500 transition-colors p-1"
                         aria-label="Hapus"
@@ -167,7 +206,10 @@ const CartSidebar: React.FC = () => {
                   className="bg-transparent text-xs flex-1 outline-none text-gray-700 placeholder-gray-400"
                 />
               </div>
-              <button className="bg-gray-800 text-white text-xs font-semibold px-4 rounded-lg hover:bg-gray-700 transition-colors">
+              <button
+                type="button"
+                className="bg-gray-800 text-white text-xs font-semibold px-4 rounded-lg hover:bg-gray-700 transition-colors"
+              >
                 Pakai
               </button>
             </div>
@@ -178,9 +220,17 @@ const CartSidebar: React.FC = () => {
                 <span>Subtotal ({cartItems.reduce((s, i) => s + i.quantity, 0)} item)</span>
                 <span>Rp {cartTotal.toLocaleString('id-ID')}</span>
               </div>
+              {cartSavings > 0 && (
+                <div className="flex justify-between text-xs font-semibold text-emerald-600">
+                  <span>Hemat Subsidi Silang</span>
+                  <span>- Rp {cartSavings.toLocaleString('id-ID')}</span>
+                </div>
+              )}
               <div className="flex justify-between text-sm text-gray-500">
                 <span>Ongkos Kirim</span>
-                <span className={cartTotal >= shippingThreshold ? 'text-green-600 font-semibold' : ''}>
+                <span
+                  className={cartTotal >= shippingThreshold ? 'text-green-600 font-semibold' : ''}
+                >
                   {cartTotal >= shippingThreshold ? 'GRATIS' : 'Dihitung saat checkout'}
                 </span>
               </div>
@@ -190,11 +240,19 @@ const CartSidebar: React.FC = () => {
               </div>
             </div>
 
-            <button 
-              onClick={() => { setIsCheckoutOpen(true); closeCart(); }}
-              className="w-full bg-primary text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:bg-red-700 transition-all duration-200 flex items-center justify-center gap-2 group"
+            {!user && (
+              <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5 pt-0.5">
+                <Lock size={12} className="text-primary" />
+                Masuk akun diperlukan untuk checkout (keranjang tetap tersimpan)
+              </p>
+            )}
+
+            <button
+              type="button"
+              onClick={handleCheckoutClick}
+              className="w-full bg-primary text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:bg-emerald-700 transition-all duration-200 flex items-center justify-center gap-2 group"
             >
-              🛒 Bayar Sekarang
+              {user ? '🛒 Bayar Sekarang' : '🔐 Masuk & Checkout'}
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
